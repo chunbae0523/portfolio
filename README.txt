@@ -17,7 +17,7 @@
 - 작품 이미지: AI(Claude)로 제작한 SVG
 
 4. 배포 주소
-- 
+- https://chunbae0523.github.io/portfolio/
 
 [AI 사용 서약]
 본 과제의 코드, 디자인, 글은 생성형 AI(ChatGPT, Claude, Gemini, Copilot 등)를 사용하지 않고 직접 작성했습니다.
