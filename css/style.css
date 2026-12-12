@@ -1,0 +1,101 @@
+/* Hallmark · redesign: full · genre: editorial · theme: brand (existing black and gold) · type: Pretendard + JetBrains Mono */
+/* critique: left-aligned, flat, ruled rows; motion kept only where the assignment lists it */
+/* waive 2b · the title shine is a required assignment feature; one pass, two tokens, ends solid */
+:root{
+  --paper:#11100e;--surface:#1a1815;--ink:#ece8df;--muted:#a8a296;--gold:#c9a45c;--rule:#34302a;--art:#0d0b08;--scrim:rgba(0,0,0,.72);
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --wrap:1120px;--pad:max(24px,calc((100% - var(--wrap))/2));--r:4px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;color-scheme:dark}
+body{overflow-x:clip;background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--font);word-break:keep-all}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{display:block;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0;letter-spacing:-.02em;line-height:1.2}
+
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 var(--pad);background:var(--paper);border-bottom:1px solid var(--rule)}
+.logo{font-weight:700;font-size:1.125rem}
+nav{display:flex;gap:32px}
+nav a{padding:8px 0;color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--ink)}
+nav a:active{color:var(--gold)}
+#menuBtn{display:none;padding:8px}
+#menuBtn span{display:block;width:24px;height:2px;margin:4px 0;background:var(--ink);transition:transform .25s,opacity .25s}
+#menuBtn.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#menuBtn.open span:nth-child(2){opacity:0}
+#menuBtn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+#hero{position:relative;display:flex;align-items:flex-end;min-height:min(84svh,760px);padding:64px var(--pad);border-bottom:1px solid var(--rule)}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:relative;width:100%}
+h1{font-size:clamp(2.75rem,10vw,7.5rem);font-weight:800;letter-spacing:-.045em;margin-bottom:24px;background:linear-gradient(100deg,var(--ink) 40%,var(--gold) 50%,var(--ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s ease .3s both}
+.hero-text p{font-size:1.25rem}
+.hero-text .terminal{font:400 1rem/1.7 var(--mono);color:var(--muted);min-height:1.7em;margin:8px 0 32px}
+.terminal::after{content:"_";color:var(--gold);animation:blink 1s steps(1) infinite}
+.btn{display:inline-block;padding:12px 24px;border:1px solid var(--gold);border-radius:var(--r);background:var(--gold);color:var(--paper);font-weight:600;overflow-wrap:anywhere;transition:background-color .15s,color .15s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+main>section:not(#hero){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:32px;align-content:start;padding:96px var(--pad);border-bottom:1px solid var(--rule);scroll-margin-top:64px}
+main>section:not(#hero)>h2{grid-column:1;grid-row:1/span 4;font-size:1.5rem;font-weight:700}
+main>section:not(#hero)>:not(h2){grid-column:2;justify-self:stretch}
+main>section>.btn{justify-self:start!important}
+
+.lead{font-size:clamp(1.375rem,2.6vw,2rem);line-height:1.55;font-weight:500;margin-bottom:48px}
+.interests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.interests li{border-top:1px solid var(--ink);padding-top:12px;font-weight:600}
+
+.tabs{display:flex;flex-wrap:wrap;gap:32px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+.tab{padding:0 0 12px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab:active{color:var(--gold)}
+.tab.active{color:var(--ink);border-color:var(--gold);font-weight:600}
+.panel{display:none;min-height:176px}
+.panel.active{display:block}
+.panel p{color:var(--muted);margin-bottom:24px}
+.panel ul{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:1.5rem;font-weight:600}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+article{display:flex;min-width:0}
+article:first-child{grid-column:1/-1}
+.card{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.card .thumb{background:var(--art);display:block;width:100%;overflow:hidden;border:1px solid var(--rule);border-radius:var(--r);transition:border-color .2s}
+.card img{aspect-ratio:8/5;object-fit:cover;transition:transform .35s ease}
+article:first-child img{aspect-ratio:2/1;object-fit:contain}
+.card strong{font-size:1.25rem;margin-top:16px}
+.card>span:last-child{color:var(--muted)}
+.card:hover .thumb{border-color:var(--gold)}
+.card:hover img{transform:scale(1.04)}
+.card:hover strong{color:var(--gold)}
+.card:active img{transform:scale(1.01)}
+
+#contact p{font-size:1.5rem;font-weight:500;margin-bottom:24px}
+footer{padding:32px var(--pad);color:var(--muted);font-size:.875rem}
+
+dialog{margin:auto;width:min(92%,520px);padding:24px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r)}
+dialog[open]{animation:rise .2s ease}
+dialog::backdrop{background:var(--scrim)}
+dialog h3{margin-top:16px;font-size:1.5rem}
+dialog p{margin:8px 0 24px;color:var(--muted)}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:768px){
+  #menuBtn{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+  nav.open{display:flex;animation:rise .2s ease}
+  nav a{padding:12px 24px}
+  main>section:not(#hero){grid-template-columns:minmax(0,1fr);padding-top:64px;padding-bottom:64px}
+  main>section:not(#hero)>h2{grid-row:auto;margin-bottom:24px}
+  main>section:not(#hero)>:not(h2){grid-column:1}
+  .cards,.interests{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .interests{row-gap:16px}
+  article:first-child img{aspect-ratio:8/5}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
